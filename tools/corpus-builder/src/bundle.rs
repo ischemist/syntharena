@@ -305,12 +305,11 @@ fn validate_analysis_shape(analysis: &Analysis) -> Result<()> {
             {
                 bail!("analysis metric {scope}.{key} is invalid");
             }
-            if let Some(reliability) = &metric.reliability {
-                if !matches!(reliability.code.as_str(), "OK" | "LOW_N" | "EXTREME_P")
-                    || reliability.message.trim().is_empty()
-                {
-                    bail!("analysis metric {scope}.{key} has an unknown reliability code");
-                }
+            if let Some(reliability) = &metric.reliability
+                && (!matches!(reliability.code.as_str(), "OK" | "LOW_N" | "EXTREME_P")
+                    || reliability.message.trim().is_empty())
+            {
+                bail!("analysis metric {scope}.{key} has an unknown reliability code");
             }
             if bounded_metric && metric.count > 0 {
                 let (Some(low), Some(high), Some(_)) =
@@ -583,8 +582,8 @@ impl EvaluationSink for BundleSink<'_> {
                     "candidate route",
                 )?;
             }
-            if let Some(failure) = &candidate.failure {
-                if failure
+            if let Some(failure) = &candidate.failure
+                && (failure
                     .target_id
                     .as_deref()
                     .is_some_and(|value| value != external_id)
@@ -595,10 +594,9 @@ impl EvaluationSink for BundleSink<'_> {
                     || failure
                         .target_inchikey
                         .as_deref()
-                        .is_some_and(|value| value != target.target.inchikey)
-                {
-                    bail!("candidate failure target binding disagrees for {external_id}");
-                }
+                        .is_some_and(|value| value != target.target.inchikey))
+            {
+                bail!("candidate failure target binding disagrees for {external_id}");
             }
             let candidate_id = stable_id(
                 "prediction-candidate",
@@ -989,15 +987,14 @@ fn validate_candidate_profile(
             "failure candidates must fail Tier 0, leave constraints unevaluated, and not match an acceptable route"
         );
     }
-    if let Some(failure) = &candidate.failure {
-        if tier_zero.checks.len() != 1
+    if let Some(failure) = &candidate.failure
+        && (tier_zero.checks.len() != 1
             || tier_zero.checks[0].code != failure.code
             || tier_zero.checks[0].status != "fail"
             || tier_zero.checks[0].message != failure.message
-            || tier_zero.checks[0].details != failure.context
-        {
-            bail!("failure Tier-0 evidence must exactly reflect the failure record");
-        }
+            || tier_zero.checks[0].details != failure.context)
+    {
+        bail!("failure Tier-0 evidence must exactly reflect the failure record");
     }
     Ok(())
 }
