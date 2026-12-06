@@ -185,18 +185,18 @@ order. `ppg` may be empty or a finite non-negative number; `source` may be empty
 
 ```json
 {
-  "schema_version": 1,
-  "action": "export-stock-enrichment",
-  "stock_name": "buyables-stock",
-  "source": {
-    "database_sha256": "<64 lowercase hex characters>",
-    "description": "How the enrichment source was produced"
-  },
-  "artifact": {
-    "path": "buyables-stock.enrichment.csv.gz",
-    "sha256": "<64 lowercase hex characters>",
-    "rows": 313458
-  }
+    "schema_version": 1,
+    "action": "export-stock-enrichment",
+    "stock_name": "buyables-stock",
+    "source": {
+        "database_sha256": "<64 lowercase hex characters>",
+        "description": "How the enrichment source was produced"
+    },
+    "artifact": {
+        "path": "buyables-stock.enrichment.csv.gz",
+        "sha256": "<64 lowercase hex characters>",
+        "rows": 313458
+    }
 }
 ```
 
