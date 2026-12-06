@@ -838,10 +838,10 @@ fn reaction_metadata(reaction: &Reaction) -> Result<Option<String>> {
     if let Some(solvents) = &reaction.solvents {
         metadata.insert("solvents".to_owned(), json!(solvents));
     }
-    if let Some(mapped) = &reaction.mapped_reaction_smiles {
-        if !mapped.is_empty() {
-            metadata.insert("mapped_reaction_smiles".to_owned(), json!(mapped));
-        }
+    if let Some(mapped) = &reaction.mapped_reaction_smiles
+        && !mapped.is_empty()
+    {
+        metadata.insert("mapped_reaction_smiles".to_owned(), json!(mapped));
     }
     if !reaction.annotations.is_empty() {
         metadata.insert(
